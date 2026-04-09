@@ -1,0 +1,186 @@
+<!DOCTYPE html><html>
+<head>
+  <title>GreenVest Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin:0; font-family:'Segoe UI',sans-serif; background:#020617; color:white; }.page { display:none; padding:20px; padding-bottom:90px; }
+
+/* HEADER BRAND */
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:15px 20px;
+  background:#01110a;
+  border-bottom:1px solid #064e3b;
+}
+
+.logo {
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#22c55e,#064e3b);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  color:#001b10;
+}
+
+.brand h1 { font-size:16px; margin:0; color:#4ade80; }
+.brand small { color:#94a3b8; }
+
+h2 { color:#4ade80; margin-bottom:5px; }
+p.sub { color:#94a3b8; font-size:14px; }
+
+.card {
+  background:linear-gradient(160deg,#064e3b,#022c22);
+  padding:18px;
+  margin:12px 0;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+.big-number { font-size:22px; font-weight:bold; color:#22c55e; }
+
+button {
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#16a34a;
+  color:white;
+  width:100%;
+  margin-top:10px;
+  font-weight:bold;
+}
+
+input {
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  margin-top:10px;
+  background:#022c22;
+  color:white;
+}
+
+progress { width:100%; height:18px; }
+
+/* NAV */
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  width:100%;
+  display:none;
+  background:#020617;
+  border-top:1px solid #064e3b;
+}
+
+.bottom-nav button {
+  flex:1;
+  background:none;
+  color:#4ade80;
+  padding:14px;
+  border:none;
+}
+
+.nav-wrap { display:flex; }
+
+.hidden { display:none !important; }
+
+  </style>
+</head>
+<body><!-- BRAND HEADER --><div class="brand">
+  <div class="logo">GV</div>
+  <div>
+    <h1>GreenVest Pro</h1>
+    <small>Secure Investment Platform</small>
+  </div>
+</div><!-- LOGIN --><div id="login" class="page">
+  <h2>Welcome</h2>
+  <p class="sub">Login or create account to continue</p>  <div class="card">
+    <input type="text" placeholder="Email or Phone">
+    <input type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+</div><!-- DASHBOARD --><div id="dashboard" class="page">
+  <h2>Dashboard</h2>
+  <p class="sub">Investment overview</p>  <div class="card">
+    <h3>Start Investment</h3>
+    <p class="sub">Minimum required deposit</p>
+    <div class="big-number">KES 5,000</div><p class="sub">Pay via M-Pesa to:</p>
+<div class="big-number">0718359014</div>
+<button onclick="copyNumber()">Copy Number</button>
+
+  </div>  <div class="card">
+    <h3>Expected Returns</h3>
+    <p class="sub">Daily ROI based on active investment plan</p>
+  </div>
+</div><!-- PROGRESS --><div id="progress" class="page">
+  <h2>Progress</h2>
+  <p class="sub">Investment tracking</p>  <div id="noProgress" class="card">
+    <p>No active investment found. Please complete deposit to activate tracking.</p>
+  </div>  <div id="progressBox" class="card hidden">
+    <progress value="0" max="100"></progress>
+    <p>0% completed</p>
+  </div>
+</div><!-- TRANSACTIONS --><div id="transactions" class="page">
+  <h2>Transactions</h2>
+  <p class="sub">Your activity history</p>  <div class="card">
+    <p>🔵 Account created</p>
+    <p>🟢 Deposit pending: KES 5,000</p>
+    <p>🟡 Investment initializing...</p>
+  </div>
+</div><!-- WITHDRAW --><div id="withdraw" class="page">
+  <h2>Withdraw</h2>
+  <p class="sub">Available after activation</p>  <div class="card">
+    <input type="number" placeholder="Enter amount">
+    <button onclick="fakeWithdraw()">Request Withdrawal</button>
+    <p id="msg"></p>
+  </div>
+</div><!-- NAV --><div id="nav" class="bottom-nav">
+  <div class="nav-wrap">
+    <button onclick="showPage('dashboard')">Home</button>
+    <button onclick="showPage('progress')">Progress</button>
+    <button onclick="showPage('transactions')">History</button>
+    <button onclick="showPage('withdraw')">Withdraw</button>
+  </div>
+</div><script>
+  let loggedIn = false;
+
+  function login() {
+    loggedIn = true;
+    document.getElementById('nav').style.display='block';
+    showPage('dashboard');
+  }
+
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+    document.getElementById(page).style.display='block';
+
+    if(!loggedIn) {
+      document.getElementById('nav').style.display='none';
+      showPage('login');
+    }
+
+    // progress lock
+    if(page==='progress') {
+      let hasPaid=false;
+
+      document.getElementById('noProgress').style.display = hasPaid ? 'none':'block';
+      document.getElementById('progressBox').classList.toggle('hidden', !hasPaid);
+    }
+  }
+
+  function copyNumber(){
+    navigator.clipboard.writeText('0718359014');
+    alert('Copied');
+  }
+
+  function fakeWithdraw(){
+    document.getElementById('msg').innerText='Request sent for review';
+  }
+
+  showPage('login');
+</script></body>
+</html>
